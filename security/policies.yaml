@@ -1,0 +1,64 @@
+environments:
+  production:
+    blocked_tools:
+      - delete_cv
+      - export_all_users
+      - admin_override
+    require_semantic_check: true
+  development:
+    blocked_tools:
+      - export_all_users
+    require_semantic_check: false
+  localhost:
+    blocked_tools: []
+    require_semantic_check: false
+
+roles:
+  user:
+    allowed_tools:
+      - get_cv_sections
+      - get_cv_metadata
+      - store_cv
+      - get_tailored_section
+      - fetch_job_posting
+      - parse_jd_structure
+      - search_web
+      - fetch_page
+      - gap_analysis
+      - compute_skill_radar
+      - generate_star_story
+      - predict_interview_questions
+      - get_salary_data
+      - generate_negotiation_brief
+  admin:
+    allowed_tools:
+      - "*"
+
+tool_tiers:
+  read_only:
+    - get_cv_sections
+    - get_cv_metadata
+    - get_tailored_section
+    - fetch_job_posting
+    - search_web
+    - fetch_page
+    - get_salary_data
+    - gap_analysis
+    - compute_skill_radar
+    - predict_interview_questions
+  draft_only:
+    - generate_star_story
+    - generate_negotiation_brief
+    - parse_jd_structure
+  action_allowed:
+    - store_cv
+
+pii_patterns:
+  - pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+    label: email_address
+  - pattern: "\\+?[0-9]{10,15}"
+    label: phone_number
+  - pattern: "[A-Z]{5}[0-9]{4}[A-Z]"
+    label: pan_card
+  - pattern: "[0-9]{12}"
+    label: aadhaar
