@@ -53,7 +53,7 @@ Output Package → Streamlit UI → Cloud Run
 ### Local development
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/careeriq-v2
+git clone https://github.com/DarshanLingegowda/careeriq-v2
 cd careeriq-v2
 
 cp .env.example .env

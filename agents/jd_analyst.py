@@ -10,7 +10,8 @@ import httpx
 from bs4 import BeautifulSoup
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
-from google.adk.agents import tool
+def tool(func):
+    return func
 
 JD_ANALYST_INSTRUCTION = """
 You are a specialist job description analyst. When given a job URL or raw JD text:

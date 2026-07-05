@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CareerIQ v2 Thumbnail</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#08080f;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100vh; font-family:'Segoe UI',system-ui,sans-serif; gap:18px;
+}
+
+#dl-btn {
+  padding:9px 26px;
+  background:linear-gradient(135deg,#6366f1,#06b6d4);
+  color:#fff; font-size:13px; font-weight:700;
+  border:none; border-radius:100px; cursor:pointer;
+  box-shadow:0 4px 16px rgba(99,102,241,0.4);
+  transition:opacity 0.2s;
+}
+#dl-btn:hover { opacity:0.85; }
+
+.card {
+  width:560px; height:280px;
+  background:#0b0b1e;
+  border-radius:14px;
+  position:relative; overflow:hidden;
+  display:flex; align-items:stretch;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.grid {
+  position:absolute; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(99,179,237,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(99,179,237,0.04) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+
+.blob { position:absolute; border-radius:50%; filter:blur(40px); pointer-events:none; z-index:0; }
+.blob1 { width:240px; height:240px; background:rgba(99,102,241,0.2);  top:-80px; left:-60px; }
+.blob2 { width:180px; height:180px; background:rgba(6,182,212,0.15);  bottom:-50px; right:160px; }
+.blob3 { width:160px; height:160px; background:rgba(139,92,246,0.16); top:10px; right:10px; }
+
+.accent-bar {
+  position:absolute; left:0; top:0; bottom:0; width:3px; z-index:2;
+  background:linear-gradient(180deg,#6366f1,#06b6d4,#8b5cf6);
+  border-radius:14px 0 0 14px;
+}
+.bottom-line {
+  position:absolute; bottom:0; left:0; right:0; height:2px; z-index:3;
+  background:linear-gradient(90deg,#6366f1,#06b6d4,#8b5cf6);
+}
+
+/* LEFT */
+.left {
+  position:relative; z-index:2;
+  flex:0 0 308px;
+  padding:26px 22px 26px 30px;
+  display:flex; flex-direction:column; justify-content:center; gap:10px;
+}
+
+.badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(99,102,241,0.12);
+  border:1px solid rgba(99,102,241,0.35);
+  border-radius:100px; padding:3px 10px; width:fit-content;
+}
+.badge-dot { width:5px; height:5px; border-radius:50%; background:#818cf8; }
+.badge span { font-size:8.5px; color:#a5b4fc; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; }
+
+.logo-row { display:flex; align-items:center; gap:10px; }
+.logo-icon {
+  width:34px; height:34px;
+  background:linear-gradient(135deg,#6366f1,#06b6d4);
+  border-radius:9px; display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+  box-shadow:0 3px 14px rgba(99,102,241,0.45);
+}
+.title { font-size:34px; font-weight:900; color:#fff; letter-spacing:-1.5px; line-height:1; }
+.title span { color:#06b6d4; }
+
+.subtitle { font-size:8px; font-weight:700; color:#4f46e5; letter-spacing:0.13em; text-transform:uppercase; }
+
+.tagline { font-size:10px; color:#7c8fa6; line-height:1.6; max-width:260px; }
+.tagline strong { color:#cbd5e1; font-weight:600; }
+
+.pills { display:flex; flex-wrap:wrap; gap:5px; }
+.pill { padding:3px 9px; border-radius:100px; font-size:9px; font-weight:600; letter-spacing:0.02em; }
+.p-blue   { background:rgba(6,182,212,0.1);  border:1px solid rgba(6,182,212,0.3);  color:#67e8f9; }
+.p-purple { background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); color:#c4b5fd; }
+.p-green  { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#6ee7b7; }
+.p-ind    { background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3); color:#a5b4fc; }
+
+/* RIGHT */
+.right {
+  position:relative; z-index:2;
+  flex:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; padding:18px 18px 18px 0;
+  border-left:1px solid rgba(255,255,255,0.05);
+}
+
+.corner-tag {
+  position:absolute; top:12px; right:12px; z-index:4;
+  background:rgba(16,185,129,0.12);
+  border:1px solid rgba(16,185,129,0.35);
+  border-radius:6px; padding:3px 8px;
+  font-size:8px; font-weight:700; color:#6ee7b7; letter-spacing:0.07em; text-transform:uppercase;
+}
+
+.radar-label { font-size:8px; font-weight:700; color:#475569; letter-spacing:0.1em; text-transform:uppercase; }
+
+.stats { display:flex; gap:7px; }
+.stat {
+  background:rgba(255,255,255,0.035);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; padding:7px 11px; text-align:center; min-width:46px;
+}
+.stat-num { font-size:14px; font-weight:800; }
+.stat-lbl { font-size:7.5px; color:#475569; margin-top:1px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+
+.kag-tag {
+  position:absolute; bottom:10px; left:30px; z-index:3;
+  font-size:7.5px; color:#2d3748; font-weight:600; letter-spacing:0.05em;
+}
+</style>
+</head>
+<body>
+
+<button id="dl-btn" onclick="downloadPNG()">⬇ Download PNG (560×280)</button>
+
+<div class="card" id="card">
+  <div class="grid"></div>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="accent-bar"></div>
+  <div class="bottom-line"></div>
+  <div class="corner-tag">Google ADK</div>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="badge"><div class="badge-dot"></div><span>AI Agents Capstone 2026</span></div>
+    <div class="logo-row">
+      <div class="logo-icon">🎯</div>
+      <div class="title">Career<span>IQ</span></div>
+    </div>
+    <div class="subtitle">v2 · Multi-Agent Job Intelligence</div>
+    <p class="tagline">Job URL + CV → <strong>full application package</strong> — gap analysis, cover letter, STAR stories, salary &amp; mock interview in <strong>&lt;5 min</strong>.</p>
+    <div class="pills">
+      <div class="pill p-blue">Gemini 2.0 Flash</div>
+      <div class="pill p-purple">5 Agents</div>
+      <div class="pill p-green">MCP Server</div>
+      <div class="pill p-ind">35 BDD Tests</div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="radar-label">Skill Match Radar</div>
+
+    <svg width="126" height="126" viewBox="-70 -70 140 140" style="overflow:visible">
+      <g opacity="0.13">
+        <polygon points="0,-52 45,-26 45,26 0,52 -45,26 -45,-26" fill="none" stroke="#06b6d4" stroke-width="1"/>
+        <polygon points="0,-36 31.2,-18 31.2,18 0,36 -31.2,18 -31.2,-18" fill="none" stroke="#06b6d4" stroke-width="0.8"/>
+        <polygon points="0,-20 17.3,-10 17.3,10 0,20 -17.3,10 -17.3,-10" fill="none" stroke="#06b6d4" stroke-width="0.6"/>
+      </g>
+      <g stroke="rgba(99,179,237,0.1)" stroke-width="0.8">
+        <line x1="0" y1="0" x2="0" y2="-52"/>
+        <line x1="0" y1="0" x2="45" y2="-26"/>
+        <line x1="0" y1="0" x2="45" y2="26"/>
+        <line x1="0" y1="0" x2="0" y2="52"/>
+        <line x1="0" y1="0" x2="-45" y2="26"/>
+        <line x1="0" y1="0" x2="-45" y2="-26"/>
+      </g>
+      <polygon
+        points="0,-50  39,-19.5  41.4,23.4  0,47.8  -39,-21.6  -39.4,-19.5"
+        fill="rgba(99,102,241,0.22)"
+        stroke="#818cf8" stroke-width="1.5" stroke-linejoin="round"
+      />
+      <circle cx="0"    cy="-50"  r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+      <circle cx="39"   cy="-19.5" r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+      <circle cx="41.4" cy="23.4"  r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+      <circle cx="0"    cy="47.8"  r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+      <circle cx="-39"  cy="-21.6" r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+      <circle cx="-39.4" cy="-19.5" r="3" fill="#06b6d4" stroke="#0b0b1e" stroke-width="1"/>
+
+      <text x="0"   y="-59"  text-anchor="middle" font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Technical</text>
+      <text x="52"  y="-23"  text-anchor="start"  font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Leadership</text>
+      <text x="52"  y="30"   text-anchor="start"  font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Salary</text>
+      <text x="0"   y="64"   text-anchor="middle" font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Interview</text>
+      <text x="-52" y="30"   text-anchor="end"    font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Research</text>
+      <text x="-52" y="-23"  text-anchor="end"    font-size="6" fill="#64748b" font-family="system-ui" font-weight="600">Comms</text>
+
+      <text x="0" y="-2"  text-anchor="middle" font-size="11" fill="#fff" font-family="system-ui" font-weight="800">94%</text>
+      <text x="0" y="9"   text-anchor="middle" font-size="5.5" fill="#475569" font-family="system-ui" font-weight="600">ATS MATCH</text>
+    </svg>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num" style="color:#818cf8">5</div><div class="stat-lbl">Agents</div></div>
+      <div class="stat"><div class="stat-num" style="color:#06b6d4">&lt;5m</div><div class="stat-lbl">Per App</div></div>
+      <div class="stat"><div class="stat-num" style="color:#6ee7b7">35</div><div class="stat-lbl">Tests</div></div>
+    </div>
+  </div>
+
+  <div class="kag-tag">⚡ Kaggle · 5-Day AI Agents Intensive · June 2026</div>
+</div>
+
+<script>
+function downloadPNG() {
+  const btn = document.getElementById('dl-btn');
+  btn.textContent = 'Generating…';
+  btn.disabled = true;
+  html2canvas(document.getElementById('card'), {
+    scale: 1,
+    useCORS: true,
+    backgroundColor: '#0b0b1e',
+    logging: false,
+    width: 560,
+    height: 280
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'careeriq-v2-thumbnail.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = '✅ Downloaded!';
+    setTimeout(() => { btn.textContent = '⬇ Download PNG (560×280)'; btn.disabled = false; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

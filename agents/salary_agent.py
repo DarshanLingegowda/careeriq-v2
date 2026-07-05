@@ -7,7 +7,8 @@ Read-only — never writes or modifies any data.
 import os
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
-from google.adk.agents import tool
+def tool(func):
+    return func
 
 SALARY_INSTRUCTION = """
 You are a compensation benchmarking specialist. When given a job title,

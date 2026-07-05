@@ -7,7 +7,8 @@ and runs mock Q&A sessions.
 import os
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
-from google.adk.agents import tool
+def tool(func):
+    return func
 
 INTERVIEW_COACH_INSTRUCTION = """
 You are an expert interview coach for technical and leadership roles.

@@ -7,7 +7,8 @@ Requires explicit user approval before writing any changes. Draft-only tier.
 import os
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
-from google.adk.agents import tool
+def tool(func):
+    return func
 
 CV_TAILOR_INSTRUCTION = """
 You are a CV tailoring specialist. You receive:

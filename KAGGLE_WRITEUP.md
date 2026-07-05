@@ -3,7 +3,7 @@
 **Author:** Darshan Lingegowda  
 **Course:** 5-Day AI Agents Intensive Vibe Coding Course with Google (June 2026)  
 **Track:** Agents for Business  
-**GitHub:** https://github.com/darshanl1711/careeriq-v2  
+**GitHub:** https://github.com/DarshanLingegowda/careeriq-v2  
 
 ---
 
@@ -234,7 +234,7 @@ The demo covers:
 
 To run locally:
 ```bash
-git clone https://github.com/darshanl1711/careeriq-v2
+git clone https://github.com/DarshanLingegowda/careeriq-v2
 cd careeriq-v2
 pip install -r requirements.txt
 cp .env.example .env  # add GOOGLE_API_KEY

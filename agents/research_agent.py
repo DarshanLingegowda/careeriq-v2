@@ -8,7 +8,8 @@ import os
 import httpx
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
-from google.adk.agents import tool
+def tool(func):
+    return func
 
 RESEARCH_INSTRUCTION = """
 You are a company research specialist for job applications. When given a
